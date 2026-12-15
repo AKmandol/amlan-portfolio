@@ -27,6 +27,28 @@ const defaultProjects = [
   },
   {
     number: "02",
+    title: "AI SaaS Platform",
+    category: "Artificial Intelligence & SaaS",
+    description:
+      "A global AI SaaS platform where users send one prompt and compare answers from GPT, Gemini and Claude side by side.",
+    problem:
+      "Side-by-side comparison mode + combined answer feature, Credit-based usage system (per-request cost tracking), and a user-friendly interface for managing prompts and responses.",
+    contribution:
+      "Developed the AI SaaS platform, implemented lead management features, and created dashboards for analytics.",
+    result:
+      "The AI SaaS platform improved customer engagement and provided valuable insights into customer behavior.",
+    role: "Software Engineer",
+    tech: ["Laravel", "React.js", "AI Apis", "Payment Gateway", "MySQL"],
+    accent: "orange",
+    link: "https://janboai.com/",
+    image: [
+      "/project/jan1.avif",
+      "/project/jan2.jpeg",
+      "/project/jan3.jpeg",
+    ],
+  },
+  {
+    number: "03",
     title: "Payment Services",
     category: "Fintech & Payments",
     description:
@@ -44,7 +66,7 @@ const defaultProjects = [
     image: ["/project/ovy1.jpg", "/project/ovy2.avif"],
   },
   {
-    number: "03",
+    number: "04",
     title: "Travel Agency System",
     category: "Travel & Booking",
     description:
@@ -66,7 +88,7 @@ const defaultProjects = [
     ],
   },
   {
-    number: "04",
+    number: "05",
     title: "E-Commerce Platform",
     category: "Retail & E-Commerce",
     description:
