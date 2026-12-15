@@ -2,10 +2,26 @@
   import { ref } from "vue";
   const defaultExperiences = [
     {
+      company: "Dynamic Tech It.",
+      role: "Software Engineer",
+      duration: "Sep 2026 - Present",
+      location: "Dhanmondhi,Dhaka, Bangladesh",
+      summary: "Developing AI SaaS Applications, Managing E-commerce systems.",
+      points: [
+        "Laravel / React.js / Node / Vue.js application builds.",
+        "AI SaaS platform development.",
+        "E-commerce platform development.",
+        "Backend API development.",
+        "Database design and query optimization.",
+        "CI/CD and Git workflow.",
+        "System architecture and design.",
+      ],
+    },
+    {
       company: "Netcoden Inc.",
       role: "Software Engineer",
       duration: "Aug 2023 - Jul 2026",
-      location: "Dhaka, Bangladesh",
+      location: "Mirpur, Dhaka, Bangladesh",
       summary: "Building CRM, partner and payment systems.",
       points: [
         "Laravel / AdonisJS / Node / Vue.js application builds.",
