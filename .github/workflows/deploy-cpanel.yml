@@ -29,7 +29,7 @@ jobs:
       # 3. Install dependencies
       # ----------------------------
       - name: Install Dependencies
-        run: npm ci || npm install
+        run: npm ci
 
       # ----------------------------
       # 4. Build Vue
@@ -53,27 +53,37 @@ jobs:
 
           ssh-keygen -y -f ~/.ssh/id_rsa > /dev/null
 
-          ssh-keyscan -H "${{ secrets.CPANEL_HOST }}" >> ~/.ssh/known_hosts
+          ssh-keyscan \
+            -p ${{ secrets.CPANEL_PORT || 22 }} \
+            -H "${{ secrets.CPANEL_HOST }}" >> ~/.ssh/known_hosts
 
       # ----------------------------
-      # 6. DELETE old public_html
+      # 6. Upload to staging, then replace public_html
       # ----------------------------
-      - name: Clean cPanel directory
+      - name: Deploy dist folder
         run: |
+          set -o pipefail
+
+          tar -C dist -czf - . | \
           ssh -i ~/.ssh/id_rsa \
             -p ${{ secrets.CPANEL_PORT || 22 }} \
+            -o ConnectTimeout=30 \
+            -o ServerAliveInterval=15 \
+            -o ServerAliveCountMax=4 \
             ${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }} \
-            "rm -rf ~/public_html/*"
+            'set -eu
+            deploy_dir="$HOME/public_html"
+            stage_dir="$HOME/.amlan-portfolio-stage"
 
-      # ----------------------------
-      # 7. Upload new dist folder
-      # ----------------------------
-      - name: Upload dist folder
-        run: |
-          scp -r -i ~/.ssh/id_rsa \
-            -P ${{ secrets.CPANEL_PORT || 22 }} \
-            dist/* \
-            ${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}:/home/${{ secrets.CPANEL_USER }}/public_html/
+            rm -rf "$stage_dir"
+            mkdir -p "$stage_dir" "$deploy_dir"
+            trap '\''rm -rf "$stage_dir"'\'' EXIT
+
+            tar -xzf - -C "$stage_dir"
+            test -f "$stage_dir/index.html"
+
+            find "$deploy_dir" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+            cp -a "$stage_dir"/. "$deploy_dir"/'
 
       # ----------------------------
       # 8. Done
