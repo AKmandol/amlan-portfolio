@@ -1,103 +1,91 @@
 <script setup>
-const skillGroups = [
-    {
-        title: "Laravel",
-        logo: "/logo/laravel.svg",
-        items: ["Backend", "REST APIs", "Auth", "Services"],
-    },
-    {
-        title: "Vue.js",
-        logo: "/logo/vuedotjs.svg",
-        items: ["SPA", "Components", "Dashboards", "Vuex"],
-    },
-    {
-        title: "MySQL",
-        logo: "/logo/mysql.svg",
-        items: ["Schema", "Queries", "Relations", "Tuning"],
-    },
-    {
-        title: "cPanel",
-        logo: "/logo/cpanel.svg",
-        items: ["Hosting", "Domains", "Email", "Server Tools"],
-    },
-    {
-        title: "Stripe",
-        logo: "/logo/stripe.svg",
-        items: ["Payments", "Checkout", "Webhooks", "States"],
-    },
-    {
-        title: "AdonisJS",
-        logo: "/logo/adonisjs.svg",
-        items: ["Backend", "REST APIs", "Auth", "Services"],
-    },
-    {
-        title: "Node.js",
-        logo: "/logo/nodedotjs.svg",
-        items: ["Backend", "REST APIs", "Auth", "Services"],
-    },
-    {
-        title: "Git",
-        logo: "/logo/git.svg",
-        items: ["Version Control", "Branches", "Merges", "CI/CD"],
-    },
-    {
-        title: "React.js",
-        logo: "/logo/react.svg",
-        items: ["Components", "Hooks", "Dashboards"],
-    },
-    {
-        title: "VPS Hosting",
-        logo: "/logo/vps.svg",
-        items: ["Linux", "Nginx", "PM2", "Deployments"],
-    },
-    {
-        title: "Firebase",
-        logo: "/logo/firebase.svg",
-        items: ["Authentication", "Firestore"],
-    },
-    {
-        title: "SSLCOMMERZ",
-        logo: "/logo/sslcommerz.svg",
-        items: ["Payment Gateway", "Checkout", "Transaction Validation"],
-    },
+const tools = [
+  { name: "Laravel", logo: "/logo/laravel.svg" },
+  { name: "Vue.js", logo: "/logo/vuedotjs.svg" },
+  { name: "MySQL", logo: "/logo/mysql.svg" },
+  { name: "cPanel", logo: "/logo/cpanel.svg" },
+  { name: "Stripe", logo: "/logo/stripe.svg" },
+  { name: "AdonisJS", logo: "/logo/adonisjs.svg" },
+  { name: "Node.js", logo: "/logo/nodedotjs.svg" },
+  { name: "Git", logo: "/logo/git.svg" },
+  { name: "React.js", logo: "/logo/react.svg" },
+  { name: "VPS Hosting", logo: "/logo/vps.svg" },
+  { name: "Firebase", logo: "/logo/firebase.svg" },
+  { name: "SSLCOMMERZ", logo: "/logo/sslcommerz.svg" },
 ];
 </script>
 
 <template>
-    <section class="toolkit section" aria-labelledby="toolkit-title">
-      <p class="eyebrow">Working toolkit</p>
-      <div class="toolkit-heading">
-        <h2 id="toolkit-title">Tools chosen for the product, not for the trend.</h2>
-        <p>I work comfortably across the stack, with a strong bias toward reliable backend systems and practical interfaces.</p>
-      </div>
-      <ul class="toolkit-list">
-        <li v-for="group in skillGroups" :key="group.title">
-          <span class="toolkit-icon" aria-hidden="true">
-            <img :src="group.logo" alt="" width="22" height="22" />
-          </span>
-          <strong>{{ group.title }}</strong>
-          <span>{{ group.items.join(" · ") }}</span>
-        </li>
-      </ul>
-    </section>
+  <section class="toolkit section" aria-labelledby="toolkit-title">
+    <div class="toolkit-heading">
+      <h2 id="toolkit-title">Working toolkit</h2>
+    </div>
+
+    <ul class="tech-grid">
+      <li v-for="tool in tools" :key="tool.name">
+        <img :src="tool.logo" alt="" width="28" height="28" loading="lazy" />
+        <span>{{ tool.name }}</span>
+      </li>
+    </ul>
+  </section>
 </template>
 
 <style scoped>
-.toolkit-list .toolkit-icon {
-  display: grid;
-  grid-row: 1 / 3;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--paper);
+.toolkit-heading {
+  display: block;
+  margin-bottom: clamp(22px, 4vw, 38px);
 }
 
-.toolkit-icon img {
-  grid-row: auto;
-  width: 22px;
-  height: 22px;
-  filter: brightness(0) saturate(100%) invert(87%) sepia(20%) saturate(713%) hue-rotate(83deg) brightness(98%) contrast(89%);
+.tech-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: clamp(10px, 2vw, 24px);
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 18% 0%, #8ce1b615, transparent 62%), var(--card-on-page);
+  list-style: none;
+}
+
+.tech-grid li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 108px;
+  padding: 14px 6px;
+  border-radius: 16px;
+  background: var(--paper);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tech-grid img {
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tech-grid li { transition: transform 240ms ease, background-color 240ms ease; }
+  .tech-grid li:hover { transform: translateY(-4px); background: var(--dark); }
+}
+
+@media (min-width: 781px) {
+  .tech-grid li:nth-child(even) { margin-top: 10px; }
+  .tech-grid li:nth-child(odd) { margin-bottom: 10px; }
+}
+
+@media (max-width: 780px) {
+  .tech-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .tech-grid li { min-height: 90px; font-size: 12px; }
 }
 </style>

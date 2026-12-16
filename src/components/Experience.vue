@@ -82,13 +82,9 @@
   grid-template-columns: minmax(0, .65fr) minmax(0, .8fr) minmax(0, 1.55fr);
   gap: clamp(20px, 3vw, 42px);
   padding: clamp(20px, 3vw, 40px);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 16px;
-  background: var(--paper);
-}
-
-.experience-list .experience-current {
-  border-color: var(--accent);
+  background: var(--card-on-tint);
 }
 
 .experience-date { font-size: 12px; }

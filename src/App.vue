@@ -38,11 +38,15 @@
 
     <main id="top" ref="main">
       <Hero />
-      <Project />
+      <div class="section-band">
+        <Project />
+      </div>
       <About />
       <Experience />
       <SkillImage />
-      <Contact />
+      <div class="section-band">
+        <Contact />
+      </div>
     </main>
 
     <Footer />
