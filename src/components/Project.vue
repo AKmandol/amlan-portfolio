@@ -1,239 +1,81 @@
 <script setup>
 import { ref } from "vue";
-import { NCarousel, NImage, NImageGroup  } from "naive-ui";
 
-const defaultProjects = [
+const projects = [
   {
-    number: "01",
-    title: "CRM System",
-    category: "Customer Relationship Management",
-    description:
-      "A CRM system designed to help businesses manage customer interactions and data effectively.",
-    problem:
-      "The client needed a solution to track customer interactions, manage leads, and improve customer relationships.",
-    contribution:
-      "Developed the CRM backend, implemented lead management features, and created dashboards for analytics.",
-    result:
-      "The CRM system improved customer engagement and provided valuable insights into customer behavior.",
-    role: "Software Engineer",
-    tech: ["Laravel", "AdonisJS", "Vue.js", "MySQL"],
-    accent: "orange",
-    link: "https://forexcrm.ca",
-    image: [
-      "/project/forex1.png",
-      "/project/forex2.png",
-      "/project/forex3.avif",
-    ],
+    number: "01", title: "Janbo AI", category: "AI SaaS platform",
+    lead: "One prompt, multiple leading AI models, and a clearer way to compare what each model does best.",
+    contribution: "Built product workflows, model integrations, the credit-based usage system and payment experience across the Laravel and React stack.",
+    outcome: "Every request has a traceable cost, users can compare responses side by side, and the platform can combine them into a single answer.",
+    role: "Full-stack engineering", tech: ["Laravel", "React", "AI APIs", "Payments"],
+    link: "https://janboai.com/", images: ["/project/jan1.avif", "/project/jan2.jpeg", "/project/jan3.jpeg"], color: "cobalt",
   },
   {
-    number: "02",
-    title: "AI SaaS Platform",
-    category: "Artificial Intelligence & SaaS",
-    description:
-      "A global AI SaaS platform where users send one prompt and compare answers from GPT, Gemini and Claude side by side.",
-    problem:
-      "Side-by-side comparison mode + combined answer feature, Credit-based usage system (per-request cost tracking), and a user-friendly interface for managing prompts and responses.",
-    contribution:
-      "Developed the AI SaaS platform, implemented lead management features, and created dashboards for analytics.",
-    result:
-      "The AI SaaS platform improved customer engagement and provided valuable insights into customer behavior.",
-    role: "Software Engineer",
-    tech: ["Laravel", "React.js", "AI Apis", "Payment Gateway", "MySQL"],
-    accent: "orange",
-    link: "https://janboai.com/",
-    image: [
-      "/project/jan1.avif",
-      "/project/jan2.jpeg",
-      "/project/jan3.jpeg",
-    ],
+    number: "02", title: "Forex CRM", category: "Operations & customer management",
+    lead: "A working CRM for teams that need customer history, leads and daily operational data in one dependable system.",
+    contribution: "Developed backend services, lead-management workflows and reporting dashboards while translating operational requirements into maintainable modules.",
+    outcome: "Sales and support teams work from a shared customer record instead of disconnected manual processes.",
+    role: "Backend & product engineering", tech: ["Laravel", "AdonisJS", "Vue", "MySQL"],
+    link: "https://forexcrm.ca", images: ["/project/forex1.png", "/project/forex2.png", "/project/forex3.avif"], color: "coral",
   },
   {
-    number: "03",
-    title: "Payment Services",
-    category: "Fintech & Payments",
-    description:
-      "A service that integrates various payment gateways for seamless transactions.",
-    problem:
-      "The client required a unified payment solution to handle multiple payment methods and ensure secure transactions.",
-    contribution:
-      "Integrated multiple payment gateways, implemented transaction tracking, and ensured compliance with security standards.",
-    result:
-      "The service enabled smooth payment processing and enhanced the overall user experience.",
-    role: "Backend Developer",
-    tech: ["AdonisJS", "Node.js", "Vue.js"],
-    accent: "green",
-    link: "https://ovypay.com",
-    image: ["/project/ovy1.jpg", "/project/ovy2.avif"],
+    number: "03", title: "Tour Operations", category: "Travel & booking platform",
+    lead: "A connected booking operation covering customer requests, payments and the internal work behind each trip.",
+    contribution: "Designed backend APIs, payment integrations and the interface used to manage bookings and customer activity.",
+    outcome: "A multi-step manual booking process became one trackable workflow with clear payment states.",
+    role: "Full-stack engineering", tech: ["Laravel", "Vue", "SSLCommerz", "MySQL"],
+    link: "https://tour.amlanbd.com", images: ["/project/tour1.avif", "/project/tour2.avif", "/project/tour3.avif"], color: "olive",
   },
   {
     number: "04",
-    title: "Travel Agency System",
-    category: "Travel & Booking",
-    description:
-      "A comprehensive travel agency system for managing bookings, payments, and customer interactions.",
-    problem:
-      "The client needed a robust system to handle complex travel bookings and integrate multiple payment gateways.",
-    contribution:
-      "Developed the backend APIs, integrated payment gateways, and built the user interface for managing bookings.",
-    result:
-      "The system streamlined the booking process, improved customer satisfaction, and increased revenue.",
-    role: "Full-Stack Developer",
-    tech: ["Laravel", "Vue.js", "SSLCommerz", "MySQL"],
-    accent: "orange",
-    link: "https://tour.amlanbd.com",
-    image: [
-      "/project/tour1.avif",
-      "/project/tour2.avif",
-      "/project/tour3.avif",
-    ],
-  },
-  {
-    number: "05",
     title: "E-Commerce Platform",
-    category: "Retail & E-Commerce",
-    description:
-      "An e-commerce platform that allows users to browse products, make purchases, and track orders.",
-    problem:
-      "The client required a scalable e-commerce solution with secure payment processing and order management.",
-    contribution:
-      "Implemented the product catalog, shopping cart, checkout process, and integrated multiple payment options.",
-    result:
-      "The platform increased online sales and provided a seamless shopping experience for customers.",
+    category: "Retail & e-commerce",
+    lead: "An online storefront where customers can browse products, place orders, and track their purchases.",
+    contribution: "Implemented the product catalog, shopping cart, and checkout flow, and integrated payment options.",
+    outcome: "Customers can go from browsing the catalog to paying for and tracking an order in one place.",
     role: "Backend Developer",
-    tech: ["Laravel", "Vue.js", "Stripe", "MySQL"],
-    accent: "purple",
+    tech: ["Laravel", "Vue", "Stripe", "MySQL"],
     link: "https://ecom.amlanbd.com",
-    image: ["/project/ecom1.avif", "/project/ecom2.jpg", "/project/ecom3.avif"],
+    images: ["/project/ecom1.avif", "/project/ecom2.jpg", "/project/ecom3.avif"],
   },
 ];
 
-
-const projects = ref(defaultProjects);
+const activeImages = ref(projects.map(() => 0));
+const showImage = (projectIndex, imageIndex) => { activeImages.value[projectIndex] = imageIndex; };
 </script>
-
-<style scoped></style>
 
 <template>
   <section id="projects" class="section projects-section">
-    <div class="section-heading">
-      <div class="section-index">
-        <span>01</span>
-        Selected work
-      </div>
-
-      <div>
-        <h2>Selected systems with real business use.</h2>
-      </div>
+    <div class="section-heading project-heading">
+      <div><p class="eyebrow">Selected work</p><h2>Products built around real operational problems.</h2></div>
+      <p>From customer-facing storefronts to internal tools, these projects show how I build software for day-to-day business.</p>
     </div>
 
     <div class="project-list">
-      <article
-        v-for="project in projects"
-        :key="project.title"
-        class="project-card"
-        :class="`accent-${project.accent}`"
-      >
-        <!-- Top line -->
-        <div class="project-topline">
-          <div>
-            <span class="project-number">
-              {{ project.number }}
-            </span>
-
-            <span class="project-category">
-              {{ project.category }}
-            </span>
+      <article v-for="(project, projectIndex) in projects" :key="project.title" class="project-case" :class="project.color && `project-${project.color}`">
+        <div class="project-media">
+          <div class="project-browser">
+            <div class="browser-bar"><i></i><i></i><i></i><span>{{ project.category }}</span></div>
+            <img :key="activeImages[projectIndex]" :src="project.images[activeImages[projectIndex]]" :alt="`${project.title} product screen ${activeImages[projectIndex] + 1}`" loading="lazy" decoding="async" />
           </div>
-
-          <span class="project-status">
-            <i></i>
-            Case study
-          </span>
-        </div>
-
-        <!-- Project Image / Carousel -->
-        <div class="project-visual">
-          <div class="visual-system">
-            <n-image-group>
-              <n-carousel
-                :show-arrow="true"
-                :interval="2000"
-                :effect="fade"
-                style="width: 100%; height: 240px"
-              >
-                <n-image
-                  v-for="(image, index) in project.image"
-                  :key="index"
-                  :src="image"
-                  :alt="`Project visual ${index + 1}: ${project.title}`"
-                  class="project-visual-img"
-                  lazy
-                />
-              </n-carousel>
-            </n-image-group>
+          <div class="project-thumbs" :aria-label="`${project.title} screenshots`">
+            <button v-for="(image, imageIndex) in project.images" :key="image" type="button" :class="{ active: activeImages[projectIndex] === imageIndex }" :aria-pressed="activeImages[projectIndex] === imageIndex" :aria-label="`Show screenshot ${imageIndex + 1}`" @click="showImage(projectIndex, imageIndex)">{{ String(imageIndex + 1).padStart(2, "0") }}</button>
           </div>
         </div>
 
-        <!-- Project Description -->
-        <div class="project-body">
+        <div class="project-story">
+          <div class="project-title-row"><span>{{ project.number }}</span><p>{{ project.category }}</p></div>
           <h3>{{ project.title }}</h3>
-
-          <p>
-            {{ project.description }}
-          </p>
-        </div>
-
-        <!-- Project Details -->
-        <div class="project-proof">
-          <div class="proof-item">
-            <span>Problem</span>
-
-            <strong>
-              {{ project.problem }}
-            </strong>
+          <p class="project-lead">{{ project.lead }}</p>
+          <dl class="project-details">
+            <div><dt>My contribution</dt><dd>{{ project.contribution }}</dd></div>
+            <div><dt>What changed</dt><dd>{{ project.outcome }}</dd></div>
+            <div><dt>Role</dt><dd>{{ project.role }}</dd></div>
+          </dl>
+          <div class="project-footer">
+            <ul><li v-for="item in project.tech" :key="item">{{ item }}</li></ul>
+            <a :href="project.link" target="_blank" rel="noopener noreferrer">Visit product <span>↗</span></a>
           </div>
-
-          <div class="proof-item">
-            <span>My role</span>
-
-            <strong>
-              {{ project.role }}
-            </strong>
-          </div>
-
-          <div class="proof-item">
-            <span>Shipped</span>
-
-            <strong>
-              {{ project.contribution }}
-            </strong>
-          </div>
-
-          <div class="proof-item">
-            <span>Result</span>
-
-            <strong>
-              {{ project.result }}
-            </strong>
-          </div>
-        </div>
-
-        <!-- Technologies + Link -->
-        <div class="project-meta">
-          <div class="tech-list">
-            <span v-for="item in project.tech" :key="item">
-              {{ item }}
-            </span>
-          </div>
-
-          <a
-            class="project-link"
-            target="_blank"
-            rel="noopener noreferrer"
-            :href="project.link"
-          >
-            View project
-          </a>
         </div>
       </article>
     </div>

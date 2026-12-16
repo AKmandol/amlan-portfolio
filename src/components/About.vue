@@ -1,7 +1,7 @@
 <script setup>
   const proofStats = [
     {
-      value: "03+",
+      value: "3+",
       label: "Years experience",
     },
     {
@@ -9,7 +9,7 @@
       label: "Systems delivered",
     },
     {
-      value: "08+",
+      value: "8+",
       label: "API integrations",
     },
   ];
@@ -17,44 +17,33 @@
   const capabilities = [
     {
       index: "01",
-      title: "Backend Systems",
-      description: "APIs, business rules and secure service logic.",
-      tools: "Laravel / PHP / AdonisJS / Node.js / REST / JWT / MySQL / Redis / MongoDB / PostgreSQL / Firebase",
+      title: "Make the problem clear",
+      description: "I turn conversations, edge cases and business rules into a system the whole team can reason about.",
     },
     {
       index: "02",
-      title: "Product Interfaces",
-      description: "Dashboards and workflows built for daily use.",
-      tools: "Vue.js / React.js / iView / Vuetify / ApexCharts / Tailwind / Bootstrap",
+      title: "Build the useful version",
+      description: "I focus on the workflows people repeat every day, then make those paths fast, forgiving and easy to maintain.",
     },
     {
       index: "03",
-      title: "Payments & Integrations",
-      description: "Gateways, webhooks and traceable payment states.",
-      tools: "Stripe / SSLCommerz / OvyPay / CheezyPay / G-Pay / Pay Agency / BennuPay / CheezyPay",
+      title: "Handle the difficult edges",
+      description: "Payments, webhooks, permissions and integrations are designed with failure states and traceability in mind.",
     },
     {
       index: "04",
-      title: "Delivery & Operations",
-      description: "Deployments, server setup and release workflow.",
-      tools: "Linux / Nginx / PM2 / cPanel / Git / GitHub / GitLab / CI/CD / Docker",
+      title: "Stay after launch",
+      description: "I ship, monitor and improve the product instead of treating deployment as the finish line.",
     },
   ];
 </script>
 
 <template>
-  <section id="about" class="section about-section">
-    <div class="section-index">
-      <span>02</span>
-      About
-    </div>
-
+  <section id="about" class="section about-section" aria-labelledby="about-title">
     <div class="about-content">
-      <p class="lead">
-        Complex requirements.
-        <strong>Clear software.</strong>
-      </p>
-
+      <p class="eyebrow">How I work</p>
+      <h2 id="about-title" class="lead">Start with the workflow.<br /> <em>Follow it into production.</em></h2>
+      <p class="about-note">I work directly with product owners and users to understand what they do every day and where the software needs to make their job easier.</p>
     </div>
 
     <div class="proof-grid" aria-label="Professional proof points">
@@ -71,7 +60,6 @@
           <h3>{{ capability.title }}</h3>
           <p>{{ capability.description }}</p>
         </div>
-        <strong>{{ capability.tools }}</strong>
       </article>
     </div>
   </section>

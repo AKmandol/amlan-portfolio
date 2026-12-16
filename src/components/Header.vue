@@ -1,16 +1,17 @@
 <script setup>
   import { ref } from "vue";
   const mobileMenuOpen = ref(false);
+  const closeMenu = () => { mobileMenuOpen.value = false; };
 </script>
 
 <template>
   <header class="site-header">
     <nav class="navbar" aria-label="Primary navigation">
       <a class="brand" href="#top" aria-label="Amlan Kumar Mandol, home" @click="closeMenu">
-        <p class="icon-image"></p>
+        <span class="brand-mark">AM</span>
         <span class="brand-copy">
           <strong>Amlan Kumar Mandol</strong>
-          <small>Software Engineer</small>
+          <small>Product engineer · Dhaka</small>
         </span>
       </a>
 
@@ -24,11 +25,11 @@
       </button>
 
       <div class="nav-links" :class="{ open: mobileMenuOpen }">
-        <a href="#about" @click="closeMenu">About</a>
         <a href="#projects" @click="closeMenu">Work</a>
+        <a href="#about" @click="closeMenu">About</a>
         <a href="#experience" @click="closeMenu">Experience</a>
         <a class="nav-cta" href="#contact" @click="closeMenu">
-          Hire me
+          Start a conversation
         </a>
       </div>
     </nav>

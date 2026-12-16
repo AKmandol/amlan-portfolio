@@ -1,7 +1,6 @@
 <script setup>
   import { ref } from "vue";
-  const loading = ref(false);
-  const success = ref("");
+  const emailAddress = "amlan.mandol001@gmail.com";
   const error = ref("");
   
   const form = ref({
@@ -12,7 +11,6 @@
 
   const submitContact = () => {
     error.value = "";
-    success.value = "";
 
     if (
       !form.value.name.trim() ||
@@ -23,7 +21,7 @@
       return;
     }
 
-    const mailto = `mailto:amlankumar47@gmail.com?subject=${encodeURIComponent(
+    const mailto = `mailto:${emailAddress}?subject=${encodeURIComponent(
       `Contact from ${form.value.name}`,
     )}&body=${encodeURIComponent(
       `Name: ${form.value.name}\nEmail: ${form.value.email}\n\n${form.value.message}`,
@@ -34,23 +32,15 @@
 </script>
 
 <template>
-  <section id="contact" class="contact-section">
+  <section id="contact" class="contact-section" aria-labelledby="contact-title">
     <div class="contact-intro">
       <div class="contact-label-row">
-        <div class="section-index light">
-          <span>04</span>
-          Contact
-        </div>
-        <div class="contact-availability">
-          <i></i>
-          Open to software engineer roles
-        </div>
+        <p class="eyebrow">Contact</p>
       </div>
 
-      <p class="contact-kicker">Hiring a product engineer?</p>
-      <h2>Let's talk about the role and expectations.</h2>
+      <h2 id="contact-title">Let’s talk about <em>what you’re building.</em></h2>
       <p class="contact-copy">
-        Available for Laravel, AdonisJS, Vue.js, APIs and payment work.
+        I’m open to software engineering roles and projects involving APIs, payments, or full-stack product development.
       </p>
 
       <div class="contact-direct-phone">
@@ -70,7 +60,7 @@
       </div>
 
       <div class="contact-direct">
-        <a href="mailto:amlankumar47@gmail.com">
+        <a :href="`mailto:${emailAddress}`">
           <span class="contact-card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false">
               <path
@@ -80,7 +70,7 @@
           </span>
           <span class="contact-card-copy">
             <small>Email</small>
-            <strong>amlan.mandol001@gmail.com</strong>
+            <strong>{{ emailAddress }}</strong>
           </span>
         </a>
       </div>
@@ -89,8 +79,8 @@
     <form class="contact-form" @submit.prevent="submitContact">
       <div class="form-heading">
         <div>
-          <small>Hiring enquiry</small>
-          <strong>Tell me about the role or project.</strong>
+          <h3>Write a message</h3>
+          <p id="contact-form-help">This opens a draft in your email app for you to review and send.</p>
         </div>
       </div>
 
@@ -101,6 +91,7 @@
           type="text"
           name="name"
           autocomplete="name"
+          required
           placeholder="How should I address you?"
         />
       </label>
@@ -112,27 +103,23 @@
           type="email"
           name="email"
           autocomplete="email"
+          required
           placeholder="you@company.com"
         />
       </label>
 
       <label>
-        <span>Project details</span>
+        <span>Message</span>
         <textarea
           v-model="form.message"
           name="message"
-          rows="10"
+          rows="5"
+          required
           placeholder="Tell me about the product, scope or problem..."
         ></textarea>
       </label>
 
-      <button type="submit" :disabled="loading">
-        <span>{{ loading ? "Sending..." : "Send" }}</span>
-      </button>
-
-      <p v-if="success" class="form-message success" role="status">
-        {{ success }}
-      </p>
+      <button type="submit" aria-describedby="contact-form-help">Open email draft <span aria-hidden="true">↗</span></button>
       <p v-if="error" class="form-message error" role="alert">{{ error }}</p>
     </form>
   </section>
